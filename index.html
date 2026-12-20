@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POSEIDON-AEGIS | Naval Combat & Fleet Defense</title>
+<style>
+  body { background:#030b17; color:#e0f2fe; font-family:Consolas,monospace; padding:20px; margin:0; }
+  header { display:flex; justify-content:space-between; border-bottom:1px solid #0369a1; padding-bottom:12px; margin-bottom:18px; flex-wrap:wrap; }
+  h1 { color:#38bdf8; font-size:1.4rem; margin:0; }
+  .credits { color:#34d399; font-size:0.85rem; text-align:right; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; }
+  @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:#07152b; border:1px solid #0369a1; border-radius:8px; padding:16px; }
+  canvas { width:100%; height:350px; background:#020710; border:1px solid #0369a1; border-radius:6px; display:block; }
+  button { background:#0284c7; color:#fff; border:none; padding:10px 13px; font-weight:bold; border-radius:5px; cursor:pointer; margin:10px 6px 0 0; font-size:0.82rem; }
+  button.red { background:#e11d48; }
+  button.amber { background:#d97706; }
+  .box { background:#040e1f; border-left:4px solid #38bdf8; padding:10px; margin-bottom:10px; font-size:0.85rem; line-height:1.45; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>POSEIDON-AEGIS // NAVAL FLEET DEFENSE C2</h1><small style="color:#7dd3fc;">Missile EW, Torpedo Evasion, UUV Mine-Hunting, Quantum Link & SCADA Shield</small></div>
+  <div class="credits"><strong>Istiak Abir & Nusrat Jahan Orin</strong><br><small style="color:#94a3b8;">Department of ICE, BAUET</small></div>
+</header>
+<div class="grid">
+  <div class="card">
+    <canvas id="fleetCanvas" width="560" height="350"></canvas>
+    <button class="red" onclick="simMode('MISSILE')">Anti-Ship Missile EW</button>
+    <button class="amber" onclick="simMode('TORPEDO')">Torpedo Decoy AI</button>
+    <button onclick="simMode('MINE')">UUV Mine Scan & Cyber</button>
+  </div>
+  <div class="card">
+    <div class="box" id="m5"><strong>MODULE 5 (NAVAL-AEGIS EW):</strong> Air Defense Radar Scanning...</div>
+    <div class="box" id="m15" style="border-color:#f59e0b;"><strong>MODULE 15 (TORPEDO-GUARD):</strong> Hull Acoustic Array Clear</div>
+    <div class="box" id="m6" style="border-color:#34d399;"><strong>MODULE 6 (POSEIDON-UUV):</strong> Seabed Mine-Hunter Standby</div>
+    <div class="box" id="m8" style="border-color:#a855f7;"><strong>MODULE 8 (HYDRO-CRYPTO):</strong> CRYSTALS-Kyber Uplink Ready</div>
+    <div class="box" id="m10" style="border-color:#f43f5e;"><strong>MODULE 10 (CORAL-SCADA):</strong> Ship Control Grid Verified</div>
+  </div>
+</div>
+<script>
+const c = document.getElementById('fleetCanvas'), ctx = c.getContext('2d');
+function drawFleet(mode){
+  ctx.clearRect(0,0,560,350);
+  ctx.strokeStyle='#0a2540';
+  for(let r=55;r<=220;r+=55){ ctx.beginPath(); ctx.arc(280,185,r,0,Math.PI*2); ctx.stroke(); }
+  ctx.fillStyle='#38bdf8'; ctx.fillRect(270,175,20,20); ctx.fillText('BATTLESHIP AEGIS-01',225,165);
+
+  if(mode==='MISSILE'){
+    ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(470,70,8,0,Math.PI*2); ctx.fill();
+    ctx.fillText('ANTI-SHIP MISSILE (Mach 2.8)',375,55);
+    ctx.strokeStyle='#f43f5e'; ctx.setLineDash([5,4]);
+    ctx.beginPath(); ctx.moveTo(470,70); ctx.lineTo(340,145); ctx.lineTo(390,240); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#34d399'; ctx.fillText('ECM JAMMED -> DIVERTED',345,255);
+  } else if(mode==='TORPEDO'){
+    ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(110,270,8,0,Math.PI*2); ctx.fill();
+    ctx.fillText('INCOMING TORPEDO',65,290);
+    ctx.fillStyle='#a855f7'; ctx.beginPath(); ctx.arc(210,250,7,0,Math.PI*2); ctx.fill();
+    ctx.fillText('ACOUSTIC DECOY',165,270);
+  } else if(mode==='MINE'){
+    ctx.fillStyle='#34d399'; ctx.beginPath(); ctx.arc(150,100,7,0,Math.PI*2); ctx.fill();
+    ctx.fillText('POSEIDON-UUV',115,85);
+    ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(195,120,8,0,Math.PI*2); ctx.fill();
+    ctx.fillText('SEA-MINE (84.2 dB)',180,140);
+  }
+}
+function simMode(mode){
+  drawFleet(mode);
+  if(mode==='MISSILE'){
+    document.getElementById('m5').innerHTML = `<strong>MODULE 5 (NAVAL-AEGIS EW):</strong> <span style="color:#f43f5e;">Mach 2.8 Missile!</span> DRFM Jamming + Chaff deployed -> Diverted!`;
+  } else if(mode==='TORPEDO'){
+    document.getElementById('m15').innerHTML = `<strong>MODULE 15 (TORPEDO-GUARD):</strong> <span style="color:#f59e0b;">Torpedo Lock!</span> Acoustic Decoy fired -> Hard turn to 160°`;
+  } else {
+    document.getElementById('m6').innerHTML = `<strong>MODULE 6 (POSEIDON-UUV):</strong> <span style="color:#34d399;">Magnetic Mine Found!</span> Sonar Echo: 84.2 dB (97.4% Conf.)`;
+    document.getElementById('m8').innerHTML = `<strong>MODULE 8 (HYDRO-CRYPTO):</strong> Encrypted via Kyber-768 -> <code>9f8c2a7e1b4d...</code>`;
+    document.getElementById('m10').innerHTML = `<strong>MODULE 10 (CORAL-SCADA):</strong> Rudder & Engine telemetry verified (Zero Hijack)`;
+  }
+}
+drawFleet(null);
+</script>
+</body>
+</html>
